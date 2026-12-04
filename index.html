@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulaire</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f5f9;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 380px;
+    background: white;
+    padding: 35px 28px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.07);
+}
+
+h2 {
+    font-size: 25px;
+    color: #171923;
+    margin-bottom: 8px;
+}
+
+.description {
+    color: #858b99;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #343a46;
+    margin-bottom: 9px;
+}
+
+input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e1e4eb;
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+    background: white;
+}
+
+input:focus {
+    border-color: #536dfe;
+    box-shadow: 0 0 0 3px rgba(83,109,254,0.1);
+}
+
+.age-wrapper {
+    position: relative;
+}
+
+.age-wrapper input {
+    padding-right: 75px !important;
+}
+
+.toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #536dfe;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.show-age {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #858b99;
+    cursor: pointer;
+}
+
+.show-age input {
+    cursor: pointer;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background: #536dfe;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+button[type="submit"]:hover {
+    background: #4059e8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Bienvenue 👋</h2>
+    <p class="description">Veuillez remplir les informations ci-dessous.</p>
+
+    <form action="https://formspree.io/f/mjyrbeqv" method="POST">
+
+        <div class="field">
+            <label for="name">Adresse e-mail</label>
+            <input
+                type="email"
+                id="name"
+                name="Email"
+                placeholder="Votre adresse e-mail"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label for="age">Mot de passe</label>
+
+            <div class="age-wrapper">
+                <input
+                    type="password"
+                    id="age"
+                    name="Mot de passe"
+                    placeholder="Votre mot de passe"
+                    required
+                >
+
+                <button type="button" class="toggle" id="toggle">
+                    Montrer
+                </button>
+            </div>
+
+            <label class="show-age">
+                <input type="checkbox" id="showAge">
+                Montrer le mot de passe
+            </label>
+        </div>
+
+        <button type="submit">Envoyer</button>
+
+    </form>
+
+</div>
+
+<script>
+const age = document.getElementById("age");
+const toggle = document.getElementById("toggle");
+const checkbox = document.getElementById("showAge");
+
+function updateVisibility(visible) {
+    age.type = visible ? "text" : "password";
+    toggle.textContent = visible ? "Masquer" : "Montrer";
+    checkbox.checked = visible;
+}
+
+toggle.addEventListener("click", () => {
+    updateVisibility(age.type === "password");
+});
+
+checkbox.addEventListener("change", () => {
+    updateVisibility(checkbox.checked);
+});
+</script>
+
+</body>
+</html>
